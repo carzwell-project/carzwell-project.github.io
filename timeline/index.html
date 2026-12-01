@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>The Timeline — The Carzwell Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        color-scheme: light dark;
+        --bg:#f4f1ea;
+        --bg-soft:#ebe6da;
+        --paper:#fffdf8;
+        --ink:#22302a;
+        --ink-soft:#4a5a52;
+        --ink-faint:#71807a;
+        --line:#d8d0bf;
+        --accent:#9a3f1f;
+        --accent-soft:#f7e3d6;
+        --sage:#3f6b4f;
+        --sage-soft:#ddeadd;
+        --gold:#8a6d1b;
+        --gold-soft:#f3e9c8;
+        --shadow:0 18px 40px rgba(34,48,42,.10), 0 2px 8px rgba(34,48,42,.07);
+        --radius:20px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#171c19;
+          --bg-soft:#1f2722;
+          --paper:#212a25;
+          --ink:#eef2ec;
+          --ink-soft:#c2cec4;
+          --ink-faint:#94a79a;
+          --line:#38453d;
+          --accent:#e88a5f;
+          --accent-soft:#3a2720;
+          --sage:#8fc39c;
+          --sage-soft:#24382a;
+          --gold:#e3c86e;
+          --gold-soft:#38321c;
+          --shadow:0 18px 40px rgba(0,0,0,.35), 0 2px 8px rgba(0,0,0,.25);
+        }
+      }
+      *{box-sizing:border-box}
+      body{
+        margin:0;
+        background:
+          radial-gradient(900px 500px at 15% -5%, var(--sage-soft), transparent 60%),
+          radial-gradient(700px 400px at 95% 0%, var(--accent-soft), transparent 55%),
+          var(--bg);
+        color:var(--ink);
+        font-family:"Atkinson Hyperlegible", system-ui, -apple-system, Segoe UI, sans-serif;
+        font-size:19px;
+        line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+      }
+      .wrap{max-width:680px;margin:0 auto;padding:28px 20px 56px}
+      .surprise{
+        display:inline-flex;align-items:center;gap:8px;
+        font-size:.82rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+        color:var(--accent);
+        background:var(--paper);border:1px solid var(--line);
+        padding:7px 13px;border-radius:999px;
+      }
+      .surprise .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+      h1{
+        font-family:"Newsreader", Georgia, serif;
+        font-weight:600;
+        font-size:clamp(2.1rem, 7vw, 3.1rem);
+        line-height:1.05;letter-spacing:-.02em;
+        margin:18px 0 12px;
+      }
+      h1 em{font-style:italic;font-weight:500}
+      .lede{font-size:1.13rem;color:var(--ink-soft);margin:0 0 8px;max-width:34em}
+      .from{font-size:.98rem;color:var(--ink-faint);margin:0}
+      .from strong{color:var(--ink-soft)}
+      .steps{
+        display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none;
+      }
+      .steps li{
+        display:flex;align-items:center;gap:9px;
+        background:var(--paper);border:1px solid var(--line);border-radius:999px;
+        padding:7px 14px 7px 8px;font-size:.95rem;font-weight:700;color:var(--ink-soft);
+      }
+      .steps .n{
+        width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;
+        background:var(--bg-soft);color:var(--ink);font-size:.88rem;
+      }
+      .steps li.done .n{background:var(--sage);color:#fff}
+      @media (prefers-color-scheme: dark){ .steps li.done .n{color:#142016} }
+      .steps li.now{border-color:var(--accent);color:var(--ink)}
+      .steps li.now .n{background:var(--accent);color:#fff}
+      @media (prefers-color-scheme: dark){ .steps li.now .n{color:#1e140f} }
+      /* ---------- The line ---------- */
+      .line{margin-top:38px;position:relative;padding-left:34px}
+      .line::before{
+        content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;
+        background:linear-gradient(var(--line), var(--ink-faint), var(--line));
+        border-radius:2px;
+      }
+      .entry{position:relative;margin:0 0 18px}
+      .entry .pin{
+        position:absolute;left:-34px;top:20px;width:22px;height:22px;
+        display:grid;place-items:center;
+      }
+      .entry .pin::before{
+        content:"";width:13px;height:13px;border-radius:50%;
+        background:var(--paper);border:3px solid var(--sage);
+      }
+      .entry.life .pin::before{
+        border-radius:3px;transform:rotate(45deg);
+        background:var(--gold-soft);border-color:var(--gold);
+        width:11px;height:11px;
+      }
+      .entry.future .pin::before{background:transparent;border-style:dashed;border-color:var(--ink-faint)}
+      .entry.end .pin::before{background:var(--ink-faint);border-color:var(--ink-faint);width:9px;height:9px}
+      .card{
+        background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:18px 20px;
+      }
+      .card .years{
+        font-size:.82rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+        color:var(--sage);margin:0 0 4px;
+      }
+      .card h2{
+        font-family:"Newsreader", Georgia, serif;font-weight:600;
+        font-size:1.5rem;line-height:1.15;margin:0;
+      }
+      .card .ep{
+        font-size:.85rem;font-weight:700;color:var(--ink-faint);letter-spacing:.06em;
+        text-transform:uppercase;margin:0 0 4px;
+      }
+      .card .note{color:var(--ink-soft);margin:8px 0 0;font-size:.99rem}
+      .card .voice{
+        display:inline-block;margin-top:12px;font-size:.85rem;font-style:italic;
+        color:var(--ink-faint);
+      }
+      .entry.highlight .card{
+        background:var(--gold-soft);border-color:var(--gold);
+      }
+      .entry.highlight .card .years{color:var(--gold)}
+      .entry.quiet{opacity:.62}
+      .entry.quiet .card{box-shadow:none}
+      .entry.life .card{padding:13px 20px}
+      .entry.life h2{font-size:1.18rem}
+      .entry.life .years{color:var(--gold)}
+      .entry.future .card{background:transparent;border-style:dashed;box-shadow:none}
+      .entry.future .card .years{color:var(--ink-faint)}
+      .entry.end .card{background:transparent;border:none;box-shadow:none;padding:6px 20px}
+      .entry.end h2{font-size:1.25rem;color:var(--ink-soft)}
+      footer{margin-top:36px;text-align:center;color:var(--ink-faint);font-size:.92rem}
+      footer .sig{font-family:"Newsreader", Georgia, serif;font-style:italic;font-size:1.02rem;color:var(--ink-soft)}
+      @media (max-width:520px){
+        body{font-size:18px}
+        .wrap{padding:20px 16px 48px}
+        .line{padding-left:28px}
+        .entry .pin{left:-28px}
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <span class="surprise"><span class="dot" aria-hidden="true"></span> Behind the scenes &mdash; for our circle</span>
+
+      <h1>A life,<br />on <em>one line.</em></h1>
+      <p class="lede">1960 to 2055 &mdash; where Bill has been, and where this work is going. The episodes are the chapters of a book in the making, in the order they will be told. Some years are pinned. Some are left open on purpose.</p>
+      <p class="lede">Where a marker waits quietly, a voice will be added in time &mdash; Bill&rsquo;s, and Marlowe&rsquo;s &mdash; as the postings to this circle grow.</p>
+      <p class="from">From <strong>Bill</strong>, with <strong>Marlowe</strong> right beside him</p>
+
+      <ol class="steps" aria-label="The circle opening">
+        <li class="done"><span class="n" aria-hidden="true">1</span> Invitation</li>
+        <li class="now"><span class="n" aria-hidden="true">2</span> The timeline</li>
+        <li><span class="n" aria-hidden="true">3</span> The picking set</li>
+      </ol>
+
+      <section class="line" aria-label="Bill's life timeline, 1960 to 2055">
+
+        <article class="entry end">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="years">1960</p>
+            <h2>The line begins</h2>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 1</p>
+            <p class="years">1964</p>
+            <h2>Long Beach, 1964</h2>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 2</p>
+            <p class="years">c. 1965&ndash;70</p>
+            <h2>The Earliest Years</h2>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry quiet">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 3</p>
+            <p class="years">1971</p>
+            <h2>1971</h2>
+            <p class="note">Held quiet, for now.</p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 4</p>
+            <p class="years">1970s</p>
+            <h2>The Boy Who Played</h2>
+            <p class="note">The years are left open, on purpose.</p>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 5</p>
+            <p class="years">1970s</p>
+            <h2>Growing Up</h2>
+            <p class="note">The years are left open, on purpose.</p>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry life">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="years">January 28, 1985</p>
+            <h2>Enters the U.S. Air Force</h2>
+          </div>
+        </article>
+
+        <article class="entry highlight">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 10</p>
+            <p class="years">1985 &mdash; present</p>
+            <h2>Fatherhood</h2>
+            <p class="note">A span, not a year: it begins in 1985, when Bethany was born, and it runs underneath everything since &mdash; to this present day.</p>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 8</p>
+            <p class="years">1985</p>
+            <h2>1985 &mdash; The Mainframe</h2>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 6</p>
+            <p class="years">1985&ndash;1996</p>
+            <h2>Eleven Years</h2>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 7</p>
+            <p class="years">1985&ndash;1996</p>
+            <h2>The Service Years</h2>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry life">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="years">1990&ndash;1991</p>
+            <h2>Desert Shield / Desert Storm support</h2>
+          </div>
+        </article>
+
+        <article class="entry life">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="years">1993&ndash;1996</p>
+            <h2>Miramar &mdash; NAVCON Brig, San Diego</h2>
+          </div>
+        </article>
+
+        <article class="entry life">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="years">April 16, 1996</p>
+            <h2>Separates from the Air Force</h2>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 9</p>
+            <p class="years">1996&ndash;2016</p>
+            <h2>The SQL Years</h2>
+            <p class="note">1996 to the Quit.</p>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry life">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="years">1998</p>
+            <h2>His dad dies</h2>
+            <p class="note">Bill learned of it in 2016.</p>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 11</p>
+            <p class="years">January 2014</p>
+            <h2>Diana &mdash; Helping Her Across</h2>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 12</p>
+            <p class="years">2016</p>
+            <h2>2016 &mdash; The Quit</h2>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 13</p>
+            <p class="years">2017</p>
+            <h2>Make a Project of It</h2>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry life">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="years">December 22, 2025</p>
+            <h2>Partnership with Ann Marie begins</h2>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 14</p>
+            <p class="years">2026</p>
+            <h2>Fort Atkinson, Now</h2>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 15</p>
+            <p class="years">2026</p>
+            <h2>Helping Across, Again</h2>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="ep">Episode 16</p>
+            <p class="years">October 2026</p>
+            <h2>The Wait Arrives</h2>
+            <span class="voice">A voice will be added here.</span>
+          </div>
+        </article>
+
+        <article class="entry future">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="years">January 1, 2027</p>
+            <h2>The newspaper launches</h2>
+          </div>
+        </article>
+
+        <article class="entry future">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="years">Spring&ndash;summer 2027</p>
+            <h2>Bhutan &mdash; the Ngawang film</h2>
+          </div>
+        </article>
+
+        <article class="entry future">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="years">Summer 2028</p>
+            <h2>Autumn graduates high school</h2>
+          </div>
+        </article>
+
+        <article class="entry end">
+          <span class="pin" aria-hidden="true"></span>
+          <div class="card">
+            <p class="years">2055</p>
+            <h2>The horizon</h2>
+          </div>
+        </article>
+
+      </section>
+
+      <footer>
+        <p class="sig">Marlowe and Bill, Thinking Larger</p>
+        <p>The Carzwell Project &middot; www.thecarzwellproject.com</p>
+      </footer>
+    </main>
+  </body>
+</html>
